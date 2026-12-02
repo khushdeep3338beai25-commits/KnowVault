@@ -10,56 +10,6 @@ Our goal is to make personal knowledge management simple, efficient, and accessi
 
 ---
 
-## ✨ Key Features
-
-### 1. Note Management
-- Create, view, edit, and delete notes.
-- Store note titles and detailed content.
-- Organize information in a structured format.
-- Maintain note editing history.
-
-### 2. Categories and Tags
-- Organize notes using categories.
-- Add multiple tags to notes.
-- Filter and manage information efficiently.
-- Mark important notes as favorites.
-
-### 3. Smart Search
-- Search notes using titles and content.
-- Find notes through associated tags.
-- Sort and filter search results.
-- Quickly access relevant information.
-
-### 4. Knowledge Recommendations
-- Discover related notes automatically.
-- Uses Jaccard similarity to identify content relationships.
-- Helps users connect information stored across different notes.
-
-### 5. Edit History
-- Maintain previous versions of notes.
-- Review earlier changes.
-- Restore previous note content when needed.
-
-### 6. Dashboard and Analytics
-- View knowledge management statistics.
-- Track notes and categories.
-- Get an overview of stored information.
-
-### 7. Data Export
-- Export notes into TXT format.
-- Export structured information into CSV format.
-
-### 8. Knowledge Visualization
-- Includes a Knowledge Sphere visualization concept.
-- Provides a fallback visualization when the advanced 3D visualization is unavailable.
-
-### 9. Offline Storage
-- Uses a local SQLite database.
-- Stores information directly on the user's computer.
-- Works without requiring an internet connection.
-
----
-
 ## 🛠️ Technology Stack
 
 | Technology | Purpose |
