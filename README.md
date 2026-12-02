@@ -67,31 +67,6 @@ KnowVault
 
 ---
 
-## 📚 Java Collections Framework
-
-We use the Java Collections Framework to efficiently manage and manipulate application data.
-
-| Collection | Usage |
-|---|---|
-| ArrayList | Storing and managing lists of notes |
-| LinkedList | Dynamic list operations |
-| HashSet | Maintaining unique elements |
-| LinkedHashSet | Maintaining unique elements with insertion order |
-| TreeSet | Maintaining sorted unique elements |
-| HashMap | Key-value data management |
-| LinkedHashMap | Maintaining insertion order in mappings |
-| TreeMap | Sorted key-value mappings |
-| Queue | Managing elements in queue order |
-| Deque | Supporting operations at both ends |
-| PriorityQueue | Priority-based element processing |
-| Iterator | Traversing collections |
-| Comparable | Natural ordering of objects |
-| Comparator | Custom sorting logic |
-
-These collections help us improve data organization, searching, sorting, and application performance.
-
----
-
 ## ⚙️ Installation and Setup
 
 ### Prerequisites
