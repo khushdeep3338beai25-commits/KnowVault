@@ -1,107 +1,224 @@
 
-# KnowVault 🧠
+# 🧠 KnowVault
 ### Your Knowledge. Organized. Connected. Always Accessible.
 
-KnowVault is a Java-based desktop personal knowledge management application designed to help users capture, organize, search, and manage their knowledge in one centralized place.
+<p align="center">
+  <strong>A Personal Knowledge Management System Built with Java</strong>
+</p>
 
-We developed KnowVault as a group project to provide an organized and searchable offline knowledge space where users can store notes, categorize information, discover related content, and track their knowledge through an intuitive graphical interface.
+<p align="center">
+  Capture ideas. Organize information. Connect knowledge. 
+</p>
 
-Our goal is to make personal knowledge management simple, efficient, and accessible without depending on an internet connection.
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-21-orange?style=for-the-badge&logo=openjdk&logoColor=white" />
+  <img src="https://img.shields.io/badge/JavaFX-21-blue?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white" />
+  <img src="https://img.shields.io/badge/Maven-Build-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white" />
+  <img src="https://img.shields.io/badge/JUnit-5-green?style=for-the-badge&logo=junit5&logoColor=white" />
+</p>
+
+---
+
+## ✨ About KnowVault
+
+**KnowVault** is a Java-based desktop application designed to make personal knowledge management simple, organized, and efficient.
+
+Developed as a collaborative academic project, KnowVault provides a centralized offline environment where users can capture notes, organize information into categories, search stored knowledge, and discover related content.
+
+Built with JavaFX and powered by SQLite, the application combines an intuitive graphical interface with reliable local data storage.
+
+**Our vision:** Create a personal knowledge space where information is not just stored but organized, accessible, and connected.
+
+---
+
+## 🚀 Core Capabilities
+
+| Feature | Description |
+|---|---|
+| 📝 Knowledge Management | Capture and manage personal notes and information. |
+| 🗂️ Categorization | Organize knowledge into meaningful categories. |
+| 🔍 Search Functionality | Find stored information efficiently. |
+| 🔗 Related Content | Discover connections between stored knowledge. |
+| 💾 Offline Storage | Store information locally using SQLite. |
+| ⚡ Background Processing | Execute time-consuming operations without blocking the UI. |
+| 📊 Knowledge Tracking | Keep track of notes and recent activity. |
+| 🖥️ Desktop Interface | Interact through a JavaFX graphical interface. |
 
 ---
 
 ## 🛠️ Technology Stack
 
+Our application combines modern Java technologies to deliver a modular and maintainable desktop experience.
+
 | Technology | Purpose |
 |---|---|
-| Java 21 | Core programming language |
+| Java 21 | Core application development |
 | JavaFX 21 | Desktop graphical user interface |
-| JavaFX CSS | Application styling |
-| SQLite | Local database |
+| JavaFX CSS | UI styling and customization |
+| SQLite | Local persistent storage |
 | JDBC | Database connectivity |
 | Maven | Dependency and build management |
 | JUnit 5 | Unit testing |
 
 ---
 
-## 🏗️ Project Architecture
+## 🏗️ System Architecture
 
-KnowVault follows a layered architecture to maintain separation of concerns, modularity, and code maintainability.
+KnowVault follows a **layered architecture** that separates application responsibilities into independent modules.
 
 ```text
-KnowVault
-│
-├── Model
-│   └── Represents application data
-│
-├── View
-│   └── JavaFX user interface
-│
-├── Controller
-│   └── Handles user interactions
-│
-├── Service
-│   └── Application business logic
-│
-├── Repository
-│   └── Data access operations
-│
-├── Database
-│   └── SQLite database management
-│
-├── Utility
-│   └── Reusable helper classes
-│
-└── Exception
-    └── Custom exception handling
+                 KNOWVAULT
+                     │
+          ┌──────────┴──────────┐
+          │        View         │
+          │    JavaFX UI        │
+          └──────────┬──────────┘
+                     │
+          ┌──────────▼──────────┐
+          │     Controller      │
+          │ User Interactions   │
+          └──────────┬──────────┘
+                     │
+          ┌──────────▼──────────┐
+          │       Service       │
+          │   Business Logic    │
+          └──────────┬──────────┘
+                     │
+          ┌──────────▼──────────┐
+          │     Repository      │
+          │   Data Operations   │
+          └──────────┬──────────┘
+                     │
+          ┌──────────▼──────────┐
+          │      Database       │
+          │       SQLite        │
+          └─────────────────────┘
 ```
 
-### Architecture Workflow
+### Project Structure
 
-1. The user interacts with the JavaFX interface.
-2. Controllers receive and process user actions.
-3. Services execute the required business logic.
-4. Repositories handle database operations.
-5. SQLite stores and retrieves application data.
-6. The results are displayed through the interface.
+```text
+KnowVault/
+│
+├── Model/          # Application data models
+├── View/           # JavaFX user interface
+├── Controller/     # User interaction handling
+├── Service/        # Business logic
+├── Repository/     # Database access operations
+├── Database/       # SQLite database management
+├── Utility/        # Reusable helper classes
+├── Exception/      # Custom exception handling
+│
+├── src/test/       # Unit tests
+├── pom.xml         # Maven configuration
+└── README.md
+```
+
+### Application Workflow
+
+1. **User Interaction:** Users interact with the JavaFX interface.
+2. **Controller Layer:** Controllers receive and process user actions.
+3. **Service Layer:** Services execute application business logic.
+4. **Repository Layer:** Repositories perform database operations.
+5. **Database Layer:** SQLite stores and retrieves information.
+6. **Presentation:** Results are returned and displayed through the interface.
 
 ---
 
-## ⚙️ Installation and Setup
+## ⚡ Performance & Multithreading
+
+KnowVault uses background processing to maintain a responsive user experience.
+
+Key implementation details:
+
+- JavaFX background tasks for asynchronous operations.
+- Fixed thread pool containing three threads.
+- Daemon threads for background execution.
+- Synchronized structures for managing shared activity and recent-note data.
+- Separation of background operations from the JavaFX Application Thread.
+
+These techniques help prevent time-consuming operations from interrupting the user interface.
+
+---
+
+## 💾 Database Management
+
+KnowVault uses **SQLite** as its local database engine.
+
+<pre>
+~/.knowvault/
+    └── knowvault.db
+</pre>
+
+### Why SQLite?
+
+- No external database server required.
+- Persistent local data storage.
+- Lightweight and efficient.
+- Supports offline accessibility.
+- Easy integration through JDBC.
+
+All application data is stored locally, allowing users to access their knowledge without depending on an internet connection.
+
+---
+
+## 🧪 Testing & Quality Assurance
+
+KnowVault uses **JUnit 5** to validate essential application functionality.
+
+<pre>
+Testing Framework : JUnit 5
+Recorded Results : 7 / 7 Tests Passed
+Status           : All Recorded Tests Passed
+</pre>
+
+Testing focuses on:
+
+- Application business logic.
+- Data management operations.
+- Core application functionality.
+- Expected application behavior.
+
+---
+
+## ⚙️ Installation & Setup
+
+Follow these steps to run KnowVault locally.
 
 ### Prerequisites
 
-Make sure the following are installed:
+Make sure you have installed:
 
 - Java Development Kit (JDK) 21
-- Maven
+- Apache Maven
 - Git
 
-### Step 1: Clone the Repository
+### 1. Clone the Repository
 
 ```bash
 git clone <YOUR_REPOSITORY_URL>
 ```
 
-### Step 2: Navigate to the Project
+### 2. Navigate to the Project
 
 ```bash
 cd KnowVault
 ```
 
-### Step 3: Build the Project
+### 3. Build the Application
 
 ```bash
 mvn clean install
 ```
 
-### Step 4: Run the Application
+### 4. Launch KnowVault
 
 ```bash
 mvn javafx:run
 ```
 
-### Step 5: Run Tests
+### 5. Execute Unit Tests
 
 ```bash
 mvn test
@@ -109,98 +226,75 @@ mvn test
 
 ---
 
-## 💾 Database Information
-
-KnowVault uses SQLite for persistent local data storage.
-
-**Database location:**
-
-```text
-~/.knowvault/knowvault.db
-```
-
-The database stores application information locally, allowing users to access their knowledge without relying on an external database server.
-
----
-
-## ⚡ Performance and Multithreading
-
-To maintain a responsive user interface, we use background processing for operations that may take additional time.
-
-Our implementation includes:
-
-- JavaFX background tasks.
-- A fixed thread pool of three threads.
-- Daemon threads for background execution.
-- Synchronized structures for managing shared activity and recent-note data.
-
-This helps prevent lengthy operations from blocking the main JavaFX application thread.
-
----
-
-## 🧪 Testing
-
-We use JUnit 5 to test important application functionality.
-
-Testing helps us verify:
-- Application business logic.
-- Data management operations.
-- Core application functionality.
-- Expected application behavior.
-
-**Recorded test status:** 7/7 tests passed.
-
----
-
 ## 🎯 Project Objectives
 
-Our main objectives while developing KnowVault were:
+KnowVault was developed to apply core programming concepts to a practical software engineering project.
 
-1. Build an offline personal knowledge management system.
-2. Implement object-oriented programming principles.
-3. Apply the Java Collections Framework in practical scenarios.
-4. Understand JavaFX-based desktop application development.
-5. Implement database connectivity using JDBC and SQLite.
-6. Develop a modular, layered application architecture.
-7. Practice exception handling and multithreading.
-8. Improve our understanding of software development through collaborative work.
+Our key learning objectives include:
 
----
-
-## 🚀 Future Scope
-
-The following are potential improvements that could be introduced in future versions:
-
-- Cloud synchronization.
-- AI-powered note summarization.
-- Advanced knowledge graph visualization.
-- Cross-device accessibility.
-- Enhanced recommendation algorithms.
-- Additional import and export formats.
+- Implementing Object-Oriented Programming principles.
+- Applying the Java Collections Framework.
+- Building desktop applications using JavaFX.
+- Integrating SQLite through JDBC.
+- Designing a modular layered architecture.
+- Implementing exception handling.
+- Understanding multithreading and concurrency.
+- Practicing unit testing and debugging.
+- Collaborating on a real-world software project.
 
 ---
 
-## 👥 Team Project
+## 🔮 Future Enhancements
 
-KnowVault is developed as a collaborative academic group project.
+We envision expanding KnowVault with additional capabilities:
 
-Through this project, we apply our Java programming knowledge to a practical software application while gaining experience in:
+| Planned Feature | Potential Improvement |
+|---|---|
+| ☁️ Cloud Synchronization | Synchronize knowledge across devices. |
+| 🤖 AI Summarization | Generate intelligent note summaries. |
+| 🕸️ Knowledge Graph | Visually explore connections between notes. |
+| 📱 Cross-Device Access | Extend accessibility beyond desktop. |
+| 💡 Smart Recommendations | Suggest related notes and information. |
+| 📤 Import & Export | Support additional file formats. |
 
-- Object-Oriented Programming.
-- Java Collections Framework.
-- JavaFX development.
-- Database Management.
-- Multithreading.
-- Software Architecture.
-- Testing and Debugging.
-- Collaborative Development.
+---
+
+## 👥 Team & Collaboration
+
+KnowVault is a collaborative academic software development project.
+
+Throughout development, we gained practical experience in:
+
+- Java Programming
+- Object-Oriented Programming
+- Java Collections Framework
+- JavaFX Application Development
+- Database Connectivity
+- Multithreading
+- Software Architecture
+- Unit Testing & Debugging
+- Team Collaboration
+
+Building KnowVault allowed us to transform theoretical programming concepts into a functional desktop application.
 
 ---
 
 ## 📌 Conclusion
 
-KnowVault demonstrates how Java can be used to develop a practical, modular, and user-friendly desktop application.
+KnowVault demonstrates the power of Java in building practical, modular, and user-friendly desktop applications.
 
-By combining JavaFX, SQLite, JDBC, and the Java Collections Framework, we have developed a centralized offline platform for managing, organizing, and connecting personal knowledge.
+By integrating JavaFX, SQLite, JDBC, and the Java Collections Framework, we created an offline knowledge management platform focused on organizing information and making it easily accessible.
 
-**KnowVault — Think Better. Organize Smarter. Remember More.**
+More than just a note management application, KnowVault represents our approach to building a structured and connected personal knowledge space.
+
+<p align="center">
+  <strong>🧠 KnowVault</strong>
+  <br/>
+  <em>Think Better. Organize Smarter. Remember More.</em>
+</p>
+
+---
+
+<p align="center">
+  Made with ❤️ and Java
+</p>
