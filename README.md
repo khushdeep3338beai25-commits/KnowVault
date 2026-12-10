@@ -1,300 +1,86 @@
+# KnowVault — 3D Smart Knowledge & Learning Management System
 
-# 🧠 KnowVault
-### Your Knowledge. Organized. Connected. Always Accessible.
+KnowVault is a Java 21 + JDBC + MySQL study workspace with a responsive HTML/CSS/JavaScript frontend. A small built-in Java HTTP server serves the UI and JSON API. The UI uses a real Three.js particle scene (bundled locally), Chart.js charts, and Lucide icons. Data stays in MySQL across restarts.
 
-<p align="center">
-  <strong>A Personal Knowledge Management System Built with Java</strong>
-</p>
+The interface uses an editorial visual design inspired by [NOVAK](https://novak.framer.ai/): oversized typography, spacious numbered sections, warm paper workspace pages, and a dark particle driven landing page. The original Java services, authentication, MySQL data model, and study features remain in place. The visual overrides live in `src/main/resources/web/editorial.css`, so the core UI and behavior remain easy to trace.
 
-<p align="center">
-  Capture ideas. Organize information. Connect knowledge. 
-</p>
+## Requirements
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Java-21-orange?style=for-the-badge&logo=openjdk&logoColor=white" />
-  <img src="https://img.shields.io/badge/JavaFX-21-blue?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white" />
-  <img src="https://img.shields.io/badge/Maven-Build-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white" />
-  <img src="https://img.shields.io/badge/JUnit-5-green?style=for-the-badge&logo=junit5&logoColor=white" />
-</p>
+- JDK 21 (the Maven build targets Java 21)
+- MySQL 8 Community Server and optionally MySQL Workbench
+- Maven 3.9+ **or** the included Maven Wrapper (`mvnw`, `mvnw.cmd`)
+- A modern browser with WebGL for the 3D background; the rest of the app works if WebGL is unavailable
 
----
+## Setup with MySQL Workbench
 
-## ✨ About KnowVault
+1. Start MySQL Server. In Workbench, connect to your local server as an administrator.
+2. Choose **File → Open SQL Script**, open `database.sql`, and click the lightning-bolt **Execute** button. This creates the `knowvault` database, tables, indexes, foreign keys, and demo data. Re-running the script keeps existing records and refreshes only the fixed sample rows.
+3. In a new query tab, create a dedicated local database account (change the password):
 
-**KnowVault** is a Java-based desktop application designed to make personal knowledge management simple, organized, and efficient.
+   ```sql
+   CREATE USER IF NOT EXISTS 'knowvault'@'localhost' IDENTIFIED BY 'change-me';
+   GRANT SELECT, INSERT, UPDATE, DELETE ON knowvault.* TO 'knowvault'@'localhost';
+   ```
 
-Developed as a collaborative academic project, KnowVault provides a centralized offline environment where users can capture notes, organize information into categories, search stored knowledge, and discover related content.
+4. Copy `config.example.properties` to `config.properties`. Set `db.user`, `db.password`, and if needed `db.url`. The file is excluded from Git and the ZIP. You can also use `KNOWVAULT_DB_URL`, `KNOWVAULT_DB_USER`, `KNOWVAULT_DB_PASSWORD`, and `KNOWVAULT_PORT` environment variables.
+5. Run:
 
-Built with JavaFX and powered by SQLite, the application combines an intuitive graphical interface with reliable local data storage.
+   ```bash
+   ./mvnw test
+   ./run.sh
+   ```
 
-**Our vision:** Create a personal knowledge space where information is not just stored but organized, accessible, and connected.
+6. Open [http://localhost:8080](http://localhost:8080).
 
----
+Opening `src/main/resources/web/index.html` directly shows a styled preview and a launch prompt. Login, notes, analytics and other data features work only at the local server address above because they use the Java API and MySQL database.
 
-## 🚀 Core Capabilities
+On Windows, use `mvnw.cmd test` and `run.bat`. The ZIP includes `dist/KnowVault.jar` with runtime dependencies; the run scripts use it directly. To rebuild it, run `./mvnw package` and copy `target/knowvault-final-1.0.0-jar-with-dependencies.jar` to `dist/KnowVault.jar`. Run from this project folder so Java can read `config.properties`. The Maven Wrapper downloads Maven and dependencies the first time you rebuild. Frontend libraries are bundled locally with license notices in `licenses/`. Google Fonts are optional; system fonts are used offline.
 
-| Feature | Description |
-|---|---|
-| 📝 Knowledge Management | Capture and manage personal notes and information. |
-| 🗂️ Categorization | Organize knowledge into meaningful categories. |
-| 🔍 Search Functionality | Find stored information efficiently. |
-| 🔗 Related Content | Discover connections between stored knowledge. |
-| 💾 Offline Storage | Store information locally using SQLite. |
-| ⚡ Background Processing | Execute time-consuming operations without blocking the UI. |
-| 📊 Knowledge Tracking | Keep track of notes and recent activity. |
-| 🖥️ Desktop Interface | Interact through a JavaFX graphical interface. |
+### Demo login
 
----
+| Email | Password |
+| --- | --- |
+| `demo@knowvault.local` | `KnowVault@123` |
 
-## 🛠️ Technology Stack
+The first server start replaces the demo password marker in `database.sql` with its SHA-256 digest. This login is intended for the local academic demo, not a public multi-user deployment. The server binds to `127.0.0.1` only.
 
-Our application combines modern Java technologies to deliver a modular and maintainable desktop experience.
+## Run in an IDE
 
-| Technology | Purpose |
-|---|---|
-| Java 21 | Core application development |
-| JavaFX 21 | Desktop graphical user interface |
-| JavaFX CSS | UI styling and customization |
-| SQLite | Local persistent storage |
-| JDBC | Database connectivity |
-| Maven | Dependency and build management |
-| JUnit 5 | Unit testing |
+**VS Code:** Install Extension Pack for Java, open this folder, select JDK 21, let Maven import, run `com.knowvault.App` with working directory set to this folder. Run JUnit with the Java Test Runner. The easiest route is the integrated terminal: `./mvnw test` and `./run.sh`.
 
----
+**IntelliJ IDEA:** Open `pom.xml` as a Maven project, set Project SDK and Maven JRE to JDK 21, run `com.knowvault.App` with working directory this folder, or run `exec:java`. Run `KnowVaultTest` for tests.
 
-## 🏗️ System Architecture
+**Eclipse:** Import → Maven → Existing Maven Projects, select this folder, set Java 21, then Run As → Maven build with goal `exec:java`. For tests, Run As → JUnit Test on `KnowVaultTest`.
 
-KnowVault follows a **layered architecture** that separates application responsibilities into independent modules.
+## What works
 
-```text
-                 KNOWVAULT
-                     │
-          ┌──────────┴──────────┐
-          │        View         │
-          │    JavaFX UI        │
-          └──────────┬──────────┘
-                     │
-          ┌──────────▼──────────┐
-          │     Controller      │
-          │ User Interactions   │
-          └──────────┬──────────┘
-                     │
-          ┌──────────▼──────────┐
-          │       Service       │
-          │   Business Logic    │
-          └──────────┬──────────┘
-                     │
-          ┌──────────▼──────────┐
-          │     Repository      │
-          │   Data Operations   │
-          └──────────┬──────────┘
-                     │
-          ┌──────────▼──────────┐
-          │      Database       │
-          │       SQLite        │
-          └─────────────────────┘
-```
+- Subjects, categories and collections: add, edit, delete
+- Resources/bookmarks: CRUD, URL, type, subject, category, collection, tags, favorite, progress, search/filter/sort, grid/list, CSV/TXT export, CSV import
+- Notes: CRUD, subject, category, tags, pin, search/filter/sort, CSV/TXT export, CSV import
+- Study tasks: priorities, deadlines, completion and a priority queue
+- Flashcards: CRUD and animated flip
+- Quizzes: CRUD questions, answer attempts, correct/incorrect tracking and score
+- Dashboard and analytics from live database records; recent activity and weekly chart
+- Java Concepts Lab: live collections, threading, synchronization, producer–consumer, executor, JDBC metadata, Stream API and file demonstrations
+- Scheduled deadline check on a daemon scheduler; heavier requests handled by a thread pool
 
-### Project Structure
+CSV import accepts a header row. Resources recognize `title,description,url,kind`; notes recognize `title,content`. Exports include database columns; importing an export creates new records from the supported fields. A blank database shows empty states until data is added.
+
+## Project layout
 
 ```text
-KnowVault/
-│
-├── Model/          # Application data models
-├── View/           # JavaFX user interface
-├── Controller/     # User interaction handling
-├── Service/        # Business logic
-├── Repository/     # Database access operations
-├── Database/       # SQLite database management
-├── Utility/        # Reusable helper classes
-├── Exception/      # Custom exception handling
-│
-├── src/test/       # Unit tests
-├── pom.xml         # Maven configuration
-└── README.md
+database.sql                    MySQL schema and sample data
+config.example.properties      database and port configuration template
+src/main/java/com/knowvault/
+  App.java                     local HTTP server and JSON routes
+  database/Database.java        DriverManager connections and metadata
+  repository/                   generic repository contract, validated JDBC DAO
+  service/                      auth, analytics, file I/O, planner, Concepts Lab
+  model/                        OOP knowledge-item model
+  util/                         generic ID index
+  exception/                    domain validation error
+src/main/resources/web/         responsive frontend and bundled JS libraries
+src/test/java/                  JUnit integration tests (isolated H2 MySQL mode)
 ```
 
-### Application Workflow
-
-1. **User Interaction:** Users interact with the JavaFX interface.
-2. **Controller Layer:** Controllers receive and process user actions.
-3. **Service Layer:** Services execute application business logic.
-4. **Repository Layer:** Repositories perform database operations.
-5. **Database Layer:** SQLite stores and retrieves information.
-6. **Presentation:** Results are returned and displayed through the interface.
-
----
-
-## ⚡ Performance & Multithreading
-
-KnowVault uses background processing to maintain a responsive user experience.
-
-Key implementation details:
-
-- JavaFX background tasks for asynchronous operations.
-- Fixed thread pool containing three threads.
-- Daemon threads for background execution.
-- Synchronized structures for managing shared activity and recent-note data.
-- Separation of background operations from the JavaFX Application Thread.
-
-These techniques help prevent time-consuming operations from interrupting the user interface.
-
----
-
-## 💾 Database Management
-
-KnowVault uses **SQLite** as its local database engine.
-
-<pre>
-~/.knowvault/
-    └── knowvault.db
-</pre>
-
-### Why SQLite?
-
-- No external database server required.
-- Persistent local data storage.
-- Lightweight and efficient.
-- Supports offline accessibility.
-- Easy integration through JDBC.
-
-All application data is stored locally, allowing users to access their knowledge without depending on an internet connection.
-
----
-
-## 🧪 Testing & Quality Assurance
-
-KnowVault uses **JUnit 5** to validate essential application functionality.
-
-<pre>
-Testing Framework : JUnit 5
-Recorded Results : 7 / 7 Tests Passed
-Status           : All Recorded Tests Passed
-</pre>
-
-Testing focuses on:
-
-- Application business logic.
-- Data management operations.
-- Core application functionality.
-- Expected application behavior.
-
----
-
-## ⚙️ Installation & Setup
-
-Follow these steps to run KnowVault locally.
-
-### Prerequisites
-
-Make sure you have installed:
-
-- Java Development Kit (JDK) 21
-- Apache Maven
-- Git
-
-### 1. Clone the Repository
-
-```bash
-git clone <YOUR_REPOSITORY_URL>
-```
-
-### 2. Navigate to the Project
-
-```bash
-cd KnowVault
-```
-
-### 3. Build the Application
-
-```bash
-mvn clean install
-```
-
-### 4. Launch KnowVault
-
-```bash
-mvn javafx:run
-```
-
-### 5. Execute Unit Tests
-
-```bash
-mvn test
-```
-
----
-
-## 🎯 Project Objectives
-
-KnowVault was developed to apply core programming concepts to a practical software engineering project.
-
-Our key learning objectives include:
-
-- Implementing Object-Oriented Programming principles.
-- Applying the Java Collections Framework.
-- Building desktop applications using JavaFX.
-- Integrating SQLite through JDBC.
-- Designing a modular layered architecture.
-- Implementing exception handling.
-- Understanding multithreading and concurrency.
-- Practicing unit testing and debugging.
-- Collaborating on a real-world software project.
-
----
-
-## 🔮 Future Enhancements
-
-We envision expanding KnowVault with additional capabilities:
-
-| Planned Feature | Potential Improvement |
-|---|---|
-| ☁️ Cloud Synchronization | Synchronize knowledge across devices. |
-| 🤖 AI Summarization | Generate intelligent note summaries. |
-| 🕸️ Knowledge Graph | Visually explore connections between notes. |
-| 📱 Cross-Device Access | Extend accessibility beyond desktop. |
-| 💡 Smart Recommendations | Suggest related notes and information. |
-| 📤 Import & Export | Support additional file formats. |
-
----
-
-## 👥 Team & Collaboration
-
-KnowVault is a collaborative academic software development project.
-
-Throughout development, we gained practical experience in:
-
-- Java Programming
-- Object-Oriented Programming
-- Java Collections Framework
-- JavaFX Application Development
-- Database Connectivity
-- Multithreading
-- Software Architecture
-- Unit Testing & Debugging
-- Team Collaboration
-
-Building KnowVault allowed us to transform theoretical programming concepts into a functional desktop application.
-
----
-
-## 📌 Conclusion
-
-KnowVault demonstrates the power of Java in building practical, modular, and user-friendly desktop applications.
-
-By integrating JavaFX, SQLite, JDBC, and the Java Collections Framework, we created an offline knowledge management platform focused on organizing information and making it easily accessible.
-
-More than just a note management application, KnowVault represents our approach to building a structured and connected personal knowledge space.
-
-<p align="center">
-  <strong>🧠 KnowVault</strong>
-  <br/>
-  <em>Think Better. Organize Smarter. Remember More.</em>
-</p>
-
----
-
-<p align="center">
-  Made with ❤️ and Java
-</p>
+See `ARCHITECTURE.md`, `SYLLABUS_MAPPING.md`, `TESTING.md`, and `VIVA_QUESTIONS.md` for the code walkthrough.

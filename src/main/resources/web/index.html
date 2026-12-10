@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17131e">
+  <title>KnowVault — Make knowledge yours</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="editorial.css">
+  <script src="vendor/lucide.min.js" defer></script>
+  <script src="vendor/chart.umd.min.js" defer></script>
+  <script type="module">if (location.protocol !== 'file:') import('./app.js');</script>
+</head>
+<body>
+  <div id="loading"><div class="load-orb"></div><span>KNOWVAULT</span></div>
+  <canvas id="space" aria-hidden="true"></canvas>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+
+  <section id="landing" class="landing">
+    <header class="landing-nav">
+      <a class="brand" href="#top"><span class="brand-mark">✳</span> KNOWVAULT</a>
+      <nav aria-label="Site navigation"><a href="#features">THE VAULT</a><a href="#how">HOW IT WORKS</a></nav>
+      <div class="nav-right"><span class="nav-availability"><span class="pulse"></span> OFFLINE BY DESIGN</span><button class="btn btn-small btn-outline" data-action="enter" data-page="dashboard">OPEN WORKSPACE <span aria-hidden="true">↗</span></button></div>
+    </header>
+    <div class="hero" id="top">
+      <div class="hero-meta"><span>(A STUDENT KNOWLEDGE SYSTEM)</span><span>ORGANIZE · PRACTICE · GROW</span><span>YOUR IDEAS, IN ORBIT <span class="pulse"></span></span></div>
+      <h1 class="hero-wordmark">KNOW<span>VAULT</span></h1>
+      <div class="hero-lower">
+        <div class="hero-copy"><span class="eyebrow">THE SPACE BETWEEN LEARNING AND KNOWING</span><h2>Make every idea<br><em>count.</em></h2><p>Collect what inspires you. Connect what you learn. Turn scattered study materials into a clear path forward.</p><div class="hero-actions"><button class="btn btn-primary" data-action="enter" data-page="resources">EXPLORE LIBRARY <span aria-hidden="true">↗</span></button><button class="btn btn-ghost" data-action="enter" data-page="dashboard">OPEN DASHBOARD <span aria-hidden="true">↗</span></button></div></div>
+        <div class="hero-visual" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-core">✳</div><div class="float-card float-a"><span class="mini-icon violet">▤</span><div><strong>One place for ideas</strong><small>Resources · Notes · Subjects</small></div></div><div class="float-card float-b"><span class="mini-icon cyan">◉</span><div><strong>Built for momentum</strong><small>Plan · Practice · Progress</small></div></div></div>
+      </div>
+      <div class="hero-foot"><span>YOUR LEARNING, BEAUTIFULLY ORGANIZED.</span><a href="#features">SCROLL TO EXPLORE ↓</a></div>
+    </div>
+  </section>
+
+  <section id="features" class="marketing-section">
+    <div class="section-meta"><span>(01) OVERVIEW</span><span>IDEAS DESERVE A BETTER HOME</span></div>
+    <div class="section-heading"><h2>ONE PLACE.<br><em>EVERY IDEA.</em></h2><p>KnowVault gives your learning room to grow. Keep the useful things close, find them when you need them, and make progress you can see.</p></div>
+    <div class="feature-grid">
+      <article class="feature-card"><span class="feature-index">01 / COLLECT</span><span class="feature-icon">▤</span><h3>KNOWLEDGE LIBRARY</h3><p>Save articles, links, videos and study resources. Give each one context with a subject, collection and tags.</p></article>
+      <article class="feature-card"><span class="feature-index">02 / CAPTURE</span><span class="feature-icon">✎</span><h3>NOTES THAT CONNECT</h3><p>Write the ideas worth remembering. Search them instantly and pin the ones you reach for most.</p></article>
+      <article class="feature-card"><span class="feature-index">03 / PLAN</span><span class="feature-icon">◷</span><h3>STUDY WITH INTENT</h3><p>Set deadlines, order tasks by priority and turn ambitious goals into clear next steps.</p></article>
+      <article class="feature-card"><span class="feature-index">04 / GROW</span><span class="feature-icon">◇</span><h3>PRACTICE & REFLECT</h3><p>Use flashcards, quizzes and live analytics to see what you know and what comes next.</p></article>
+    </div>
+  </section>
+
+  <section id="how" class="how-section">
+    <div class="section-meta"><span>(02) THE METHOD</span><span>FROM INFORMATION TO UNDERSTANDING</span></div>
+    <div class="how-panel"><div><h2>COLLECT.<br>CONNECT.<br><em>KEEP GOING.</em></h2><p>Less searching through folders. More space for the work that matters.</p></div><div class="how-steps"><p><b>01 / CAPTURE</b><span>Add resources and notes as you learn.</span></p><p><b>02 / ORGANIZE</b><span>Find the thread with subjects, tags and collections.</span></p><p><b>03 / PRACTICE</b><span>Build a routine with tasks, flashcards and quizzes.</span></p><p><b>04 / REFLECT</b><span>See progress through real study analytics.</span></p></div></div>
+    <button class="btn btn-primary" data-action="enter" data-page="dashboard">OPEN YOUR WORKSPACE <span aria-hidden="true">↗</span></button>
+  </section>
+
+  <div id="workspace" class="workspace hidden">
+    <aside class="sidebar">
+      <div class="side-top"><div class="brand"><span class="brand-mark">✳</span> KNOWVAULT</div><button class="icon-btn mobile-close" data-action="menu" aria-label="Close menu">✕</button></div>
+      <div class="side-label">THE WORKSPACE</div>
+      <nav id="side-nav" aria-label="Workspace navigation">
+        <button data-page="dashboard" class="active"><i data-lucide="layout-dashboard"></i><span>01</span> Overview</button>
+        <button data-page="resources"><i data-lucide="library"></i><span>02</span> Knowledge Library</button>
+        <button data-page="notes"><i data-lucide="notebook-pen"></i><span>03</span> My Notes</button>
+        <button data-page="planner"><i data-lucide="calendar-check"></i><span>04</span> Study Planner</button>
+        <button data-page="flashcards"><i data-lucide="layers-3"></i><span>05</span> Flashcards</button>
+        <button data-page="quiz"><i data-lucide="list-checks"></i><span>·</span> Quiz Studio</button>
+        <button data-page="analytics"><i data-lucide="chart-no-axes-combined"></i><span>06</span> Analytics</button>
+        <button data-page="lab"><i data-lucide="code-xml"></i><span>07</span> Java Concepts Lab</button>
+      </nav>
+      <div class="side-label side-label-secondary">ORGANIZE</div>
+      <nav id="side-organize" aria-label="Organize content">
+        <button data-page="subjects"><i data-lucide="book-open"></i><span>·</span> Subjects</button>
+        <button data-page="collections"><i data-lucide="folders"></i><span>·</span> Collections</button>
+        <button data-page="categories"><i data-lucide="shapes"></i><span>·</span> Categories</button>
+      </nav>
+      <div class="side-bottom"><div class="user-avatar">DS</div><div><strong>Demo Student</strong><small>LOCAL LEARNING SPACE</small></div><button class="icon-btn" data-action="logout" title="Sign out" aria-label="Sign out">↗</button></div>
+    </aside>
+    <main class="main"><div class="topbar"><button class="icon-btn mobile-menu" data-action="menu" aria-label="Open menu">☰</button><div class="breadcrumb">KNOWVAULT <span>/</span> <b id="crumb">Overview</b></div><div class="top-actions"><span class="today" id="today"></span><span class="top-avatar">DS</span></div></div><div class="page-wrap"><div id="view"></div></div></main>
+  </div>
+
+  <div id="login" class="modal-backdrop hidden"><div class="login-card"><button class="icon-btn modal-x" data-action="close-login" aria-label="Close">✕</button><div class="brand"><span class="brand-mark">✳</span> KNOWVAULT</div><span class="kicker">WELCOME BACK</span><h2>ENTER YOUR<br>LEARNING SPACE.</h2><p>Use the included demo account to explore the full project.</p><form id="login-form"><label>Email<input name="email" type="email" value="demo@knowvault.local" required></label><label>Password<input name="password" type="password" value="KnowVault@123" required></label><button class="btn btn-primary" type="submit">SIGN IN <span aria-hidden="true">↗</span></button></form><div id="login-error" class="form-error"></div></div></div>
+  <div id="editor" class="modal-backdrop hidden"><div class="editor-card"><div class="modal-head"><div><span class="kicker" id="editor-kicker">CREATE</span><h2 id="editor-title">New item</h2></div><button class="icon-btn" data-action="close-editor" aria-label="Close">✕</button></div><form id="editor-form"><div id="editor-fields"></div><div class="modal-actions"><button type="button" class="btn btn-outline" data-action="close-editor">Cancel</button><button class="btn btn-primary" type="submit">SAVE CHANGES</button></div></form></div></div>
+  <div id="toast" role="status"></div>
+  <div id="file-preview" class="file-preview hidden" role="status"><strong>Preview mode</strong><span>To use notes, login and the database, run <code>./run.sh</code> from the project folder and open <a href="http://localhost:8080">localhost:8080</a>. Follow the README to configure MySQL first.</span></div>
+  <script>
+    if (location.protocol === 'file:') {
+      document.getElementById('loading').classList.add('off');
+      document.getElementById('file-preview').classList.remove('hidden');
+      document.addEventListener('click', event => {
+        if (event.target.closest('[data-action="enter"]')) {
+          document.getElementById('file-preview').classList.add('file-preview-pulse');
+          setTimeout(() => document.getElementById('file-preview').classList.remove('file-preview-pulse'), 600);
+        }
+      });
+    }
+  </script>
+</body>
+</html>

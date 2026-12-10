@@ -1,0 +1,9 @@
+target/
+.m2-cache/
+config.properties
+.idea/
+.vscode/
+.classpath
+.project
+*.log
+*.zip
