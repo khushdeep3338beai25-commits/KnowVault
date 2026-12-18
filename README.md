@@ -2,22 +2,6 @@
 
 ### Your Knowledge. Your Space. Your Growth.
 
-
----
-
-
-
-### 🌟 What makes KnowVault special?
-
-- 🎨 **Immersive 3D Interface** — Interactive Three.js particle background.
-- 📚 **Centralized Knowledge Hub** — Organize notes, bookmarks, resources, and collections.
-- 📊 **Smart Analytics** — Visualize study activity and progress using Chart.js.
-- 🧠 **Active Learning** — Practice with flashcards and quizzes.
-- ⚡ **Java-Powered Backend** — Lightweight HTTP server with JSON API endpoints.
-- 🗄️ **Persistent Storage** — MySQL database integration through JDBC.
-- 🔐 **Authentication** — Login system with password hashing.
-- 📱 **Responsive Experience** — Designed for desktop, tablet, and mobile devices.
-
 ---
 
 ## 🚀 Features
