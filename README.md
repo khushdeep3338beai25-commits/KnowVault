@@ -5,13 +5,7 @@
 
 ---
 
-## ✨ Overview
 
-**KnowVault** is a comprehensive knowledge management and study workspace built using Java 21, JDBC, and MySQL, with a responsive web-based frontend.
-
-It brings together everything needed for a productive learning experience — from organizing study materials and writing notes to managing deadlines, creating flashcards, taking quizzes, and monitoring academic progress.
-
-The application combines a functional Java backend with an immersive frontend experience featuring a real-time Three.js particle environment, interactive analytics, and a refined editorial-inspired visual identity.
 
 ### 🌟 What makes KnowVault special?
 
