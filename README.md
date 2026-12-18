@@ -2,21 +2,6 @@
 
 ### Your Knowledge. Your Space. Your Growth.
 
-<p align="center">
-  <strong>A 3D-powered Smart Knowledge & Learning Management System</strong>
-</p>
-
-<p align="center">
-  A modern, full-stack Java application designed to make learning, organizing knowledge, managing study resources, and tracking academic progress smarter and more engaging.
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Java-21-orange?style=for-the-badge&logo=openjdk&logoColor=white" />
-  <img src="https://img.shields.io/badge/JDBC-MySQL-blue?style=for-the-badge&logo=mysql&logoColor=white" />
-  <img src="https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JS-E34F26?style=for-the-badge&logo=html5&logoColor=white" />
-  <img src="https://img.shields.io/badge/Three.js-3D%20Experience-black?style=for-the-badge&logo=threedotjs&logoColor=white" />
-  <img src="https://img.shields.io/badge/Database-MySQL%208-4479A1?style=for-the-badge&logo=mysql&logoColor=white" />
-</p>
 
 ---
 
