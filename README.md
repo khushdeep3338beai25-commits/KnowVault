@@ -71,12 +71,6 @@ From organizing notes and managing resources to planning study sessions, creatin
 - Custom quiz creation.
 - Automatic score calculation.
 - Correct and incorrect answer tracking.
-
-### 05 — Performance Analytics
-- Weekly study activity.
-- Resource and task statistics.
-- Database-driven analytics.
-- Interactive Chart.js visualizations.
 ---
 
 ## 🎨 Interface & Design
