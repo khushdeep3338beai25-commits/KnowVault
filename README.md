@@ -1,152 +1,236 @@
 # 🧠 KnowVault
 ### Your Knowledge. Your Space. Your Growth.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/JAVA-21-orange?style=for-the-badge&logo=openjdk&logoColor=white" />
-  <img src="https://img.shields.io/badge/MYSQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white" />
+<div align="center">
+
+  <img src="https://img.shields.io/badge/Java-21-orange?style=for-the-badge&logo=openjdk&logoColor=white" />
+  <img src="https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white" />
   <img src="https://img.shields.io/badge/JDBC-Database%20Connectivity-blue?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/THREE.JS-3D%20Experience-black?style=for-the-badge&logo=threedotjs" />
-  <img src="https://img.shields.io/badge/STATUS-Active-success?style=for-the-badge" />
-</p>
+  <img src="https://img.shields.io/badge/Three.js-3D%20Experience-black?style=for-the-badge&logo=threedotjs" />
+  <img src="https://img.shields.io/badge/Maven-Build%20Tool-C71A36?style=for-the-badge&logo=apachemaven" />
+  <img src="https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JS-E34F26?style=for-the-badge" />
 
-<p align="center">
-  <strong>A 3D-Powered Smart Knowledge & Learning Management System</strong>
-  <br/>
-  Transform the way you organize knowledge, manage learning resources, and track academic progress.
-</p>
+  <br/><br/>
 
----
+  **A 3D-Powered Smart Knowledge & Learning Management System**
 
-## ✨ Introducing KnowVault
+  An intelligent academic workspace that brings learning resources, notes, productivity tools, assessments, and performance analytics together in one platform.
 
-**KnowVault** is a modern, full-stack knowledge and learning management platform designed to bring your entire academic world into one intelligent workspace.
-
-Built with **Java 21, JDBC, MySQL, HTML, CSS, and JavaScript**, it combines powerful backend functionality with an immersive, interactive 3D experience.
-
-From organizing notes and managing resources to planning study sessions, creating flashcards, attempting quizzes, and visualizing performance — KnowVault makes learning structured, engaging, and productive.
-
-**One workspace. Every resource. Smarter learning.**
+</div>
 
 ---
 
-## 🚀 Explore the Experience
+## 📌 Table of Contents
 
-| Feature | What You Can Do |
+- [Overview](#-overview)
+- [Core Features](#-core-features)
+- [What Makes KnowVault Special](#-what-makes-knowvault-special)
+- [Interface and Experience](#-interface-and-experience)
+- [Technology Stack](#-technology-stack)
+- [System Architecture](#-system-architecture)
+- [Project Structure](#-project-structure)
+- [Installation and Setup](#-installation-and-setup)
+- [Application Access](#-application-access)
+- [Testing and Build](#-testing-and-build)
+- [Documentation](#-documentation)
+- [Java Concepts Implemented](#-java-concepts-implemented)
+- [Future Enhancements](#-future-enhancements)
+- [Project Information](#-project-information)
+
+---
+
+## ✨ Overview
+
+**KnowVault** is a full-stack Smart Knowledge and Learning Management System developed using Java 21, JDBC, MySQL, HTML, CSS, and JavaScript.
+
+It provides a centralized digital environment where students can organize academic resources, maintain notes, plan study schedules, create flashcards, attempt quizzes, and monitor their learning progress.
+
+Unlike traditional resource-management applications, KnowVault combines a powerful Java backend with an immersive Three.js-powered visual experience.
+
+The platform focuses on three essential principles:
+
+- **Organize:** Keep notes, documents, resources, and learning materials structured.
+- **Learn:** Practice through flashcards, quizzes, and subject-based resources.
+- **Improve:** Track productivity, academic activity, and learning performance.
+
+> One workspace. Every resource. Smarter learning.
+
+---
+
+## 🚀 Core Features
+
+| Module | Features |
 |---|---|
-| 📊 Dashboard | Monitor resources, tasks, activity, and learning progress. |
-| 📚 Resource Hub | Create, organize, search, bookmark, and manage study resources. |
-| 📝 Smart Notes | Maintain categorized notes with tags and favorites. |
-| ✅ Study Planner | Manage deadlines, priorities, and study tasks. |
-| 🧠 Flashcards | Create interactive flashcards for quick revision. |
-| 🎯 Quiz Center | Create quizzes, attempt questions, and calculate scores. |
-| ☕ Java Concepts Lab | Explore Collections, JDBC, Streams, multithreading, and more. |
-| 📈 Analytics | Visualize academic activity through interactive charts. |
-| 🔐 Authentication | Access the application through a login system. |
+| 📊 Dashboard | Learning overview, activity statistics, resources, and task summaries. |
+| 📚 Resource Hub | Create, edit, search, filter, bookmark, and organize learning resources. |
+| 📝 Smart Notes | Categorized notes, tags, favorites, and note management. |
+| 📅 Study Planner | Tasks, deadlines, priority management, and study planning. |
+| 🧠 Flashcards | Create and practice interactive question-and-answer cards. |
+| 🎯 Quiz Center | Create quizzes, attempt questions, and calculate scores automatically. |
+| ☕ Java Concepts Lab | Explore Collections, JDBC, Streams, multithreading, and Java concepts. |
+| 📈 Analytics | Visualize learning activity, resources, tasks, and performance. |
+| 🔐 Authentication | Login-based application access. |
 
 ---
 
-## 🌟 What Makes KnowVault Different?
+## 🌟 What Makes KnowVault Special?
 
-### 01 — Immersive 3D Experience
+### 01. Immersive 3D Experience
+
 - Interactive Three.js particle environment.
 - Cinematic dark landing page.
-- Smooth transitions and modern interactions.
-- Premium typography and editorial-inspired layouts.
+- Smooth transitions and interactive elements.
+- Modern editorial-inspired visual design.
+- Engaging navigation and animations.
 
-### 02 — Intelligent Knowledge Organization
-- Centralized notes and learning resources.
+### 02. Intelligent Knowledge Organization
+
+- Centralized resource management.
 - Subject-based categorization.
 - Tags, favorites, and bookmarks.
-- Powerful search, filtering, and sorting.
+- Search, filtering, and sorting.
 - Grid and list viewing modes.
 
-### 03 — Productivity & Planning
-- Task creation and management.
-- Deadline and priority tracking.
+### 03. Smart Productivity Management
+
+- Create and manage study tasks.
+- Set deadlines and priorities.
+- Track pending and completed tasks.
 - Automatic task prioritization.
 - Background deadline checking.
 
-### 04 — Active Learning
-- Interactive flashcards.
-- Custom quiz creation.
+### 04. Interactive Learning Environment
+
+- Create custom flashcards.
+- Practice through interactive revision.
+- Create and attempt quizzes.
 - Automatic score calculation.
-- Correct and incorrect answer tracking.
+- Track correct and incorrect answers.
+
+### 05. Learning Analytics
+
+- Weekly study activity.
+- Resource and task statistics.
+- Database-driven analytics.
+- Interactive Chart.js visualizations.
+- Performance monitoring.
+
+### 06. Java-Powered Backend
+
+- Java 21 application backend.
+- Built-in Java HTTP server.
+- JSON-based API endpoints.
+- JDBC database connectivity.
+- Repository and service architecture.
+- Persistent MySQL storage.
+- Thread-pool-based request handling.
+
 ---
 
-## 🎨 Interface & Design
+## 🎨 Interface and Experience
 
-KnowVault combines a sophisticated editorial aesthetic with an interactive learning environment.
+KnowVault combines an immersive landing experience with a clean, editorial-style application workspace.
 
-- **Cinematic Landing Page:** Dark visual atmosphere with animated 3D particles.
-- **Editorial Workspace:** Warm paper-inspired pages and spacious layouts.
-- **Typography:** Oversized headlines and carefully structured content.
-- **Interactions:** Smooth transitions and responsive components.
-- **Visualization:** Interactive charts and learning statistics.
-- **Responsive Design:** Desktop, tablet, and mobile support.
+| Design Element | Experience |
+|---|---|
+| Landing Page | Cinematic dark interface with animated 3D particles. |
+| Workspace | Warm paper-inspired backgrounds and structured layouts. |
+| Typography | Oversized headlines and editorial typography. |
+| Navigation | Organized sections and intuitive interactions. |
+| Analytics | Interactive charts and visual statistics. |
+| Responsiveness | Desktop, tablet, and mobile layouts. |
+
+### Design Philosophy
+
+The interface follows a balance between visual storytelling and practical usability.
+
+- Minimal visual clutter.
+- Consistent spacing and typography.
+- Smooth transitions.
+- Clear content hierarchy.
+- Responsive layouts.
+- Interactive visual elements.
 
 ---
 
 ## 🛠️ Technology Stack
 
-<p align="center">
+<div align="center">
+
   <img src="https://skillicons.dev/icons?i=java,mysql,html,css,js,maven,git,github,vscode" />
-</p>
+
+</div>
 
 | Category | Technology |
 |---|---|
-| Backend | Java 21 |
+| Programming Language | Java 21 |
+| Backend | Java HTTP Server |
 | Database | MySQL 8 |
-| Connectivity | JDBC |
-| Server | Java Built-in HTTP Server |
-| API | JSON-based REST-style endpoints |
+| Database Connectivity | JDBC |
+| API Communication | JSON-based REST-style endpoints |
 | Frontend | HTML5, CSS3, JavaScript |
 | 3D Graphics | Three.js |
-| Charts | Chart.js |
+| Data Visualization | Chart.js |
 | Icons | Lucide |
 | Build Tool | Maven 3.9+ |
-| Testing | JUnit, H2 |
-| Version Control | Git & GitHub |
+| Testing | JUnit 5, H2 |
+| Version Control | Git and GitHub |
+| Development Environment | Visual Studio Code |
 
 ---
 
 ## 🏗️ System Architecture
 
-KnowVault follows a layered architecture to maintain clean separation between the frontend, business logic, and database operations.
+KnowVault follows a layered architecture that separates presentation, application logic, and database operations.
 
 ```text
-              USER
-                |
-                v
-        HTML / CSS / JavaScript
-                |
-                v
-         JAVA HTTP SERVER
-                |
-                v
-            JSON API
-                |
-                v
-          SERVICE LAYER
-                |
-                v
-        REPOSITORY LAYER
-                |
-                v
-               JDBC
-                |
-                v
-             MYSQL 8
+                  USER
+                    |
+                    v
+          HTML / CSS / JAVASCRIPT
+                    |
+                    v
+             JAVA HTTP SERVER
+                    |
+                    v
+                JSON API
+                    |
+                    v
+              SERVICE LAYER
+           (Business Logic)
+                    |
+                    v
+            REPOSITORY LAYER
+          (Database Operations)
+                    |
+                    v
+                  JDBC
+                    |
+                    v
+                MYSQL 8
 ```
 
-### Architecture Highlights
+### Architecture Components
+
+| Layer | Responsibility |
+|---|---|
+| Presentation Layer | Displays the application interface and handles user interactions. |
+| HTTP Server | Handles incoming HTTP requests and serves frontend resources. |
+| API Layer | Processes JSON-based requests and responses. |
+| Service Layer | Implements application business logic. |
+| Repository Layer | Manages database queries and persistence. |
+| JDBC Layer | Establishes communication between Java and MySQL. |
+| Database Layer | Stores application data using relational tables. |
+
+### Key Architectural Principles
 
 - Separation of concerns.
 - Reusable repository contracts.
 - Dedicated service classes.
-- Validated database operations.
+- Structured exception handling.
 - Persistent relational storage.
 - Background task scheduling.
-- Thread-pool-based request handling.
+- Thread-pool-based request processing.
 
 ---
 
@@ -162,7 +246,9 @@ KnowVault/
 ├── run.bat
 │
 ├── src/
+│   │
 │   ├── main/
+│   │   │
 │   │   ├── java/com/knowvault/
 │   │   │   ├── App.java
 │   │   │   ├── database/
@@ -172,37 +258,44 @@ KnowVault/
 │   │   │   ├── util/
 │   │   │   └── exception/
 │   │   │
-│   │   └── resources/web/
-│   │       ├── index.html
-│   │       ├── editorial.css
-│   │       └── frontend libraries
+│   │   └── resources/
+│   │       └── web/
+│   │           ├── index.html
+│   │           ├── editorial.css
+│   │           └── frontend assets and libraries
 │   │
-│   └── test/java/
-│       └── JUnit Integration Tests
+│   └── test/
+│       └── java/
+│           └── JUnit Integration Tests
 │
 ├── dist/
 │   └── KnowVault.jar
 │
 ├── licenses/
+│
 ├── ARCHITECTURE.md
 ├── SYLLABUS_MAPPING.md
 ├── TESTING.md
-└── VIVA_QUESTIONS.md
+├── VIVA_QUESTIONS.md
+│
+└── README.md
 ```
 
 ---
 
-## ⚙️ Installation & Setup
+## ⚙️ Installation and Setup
+
+Follow these steps to run KnowVault locally.
 
 ### Prerequisites
 
-Install the following before running KnowVault:
+Make sure the following tools are installed:
 
-- Java JDK 21
-- MySQL 8 Community Server
-- MySQL Workbench (optional)
-- Maven 3.9+ or Maven Wrapper
-- Modern web browser with WebGL support
+- Java Development Kit (JDK) 21.
+- MySQL 8 Community Server.
+- MySQL Workbench (optional).
+- Maven 3.9+ or the included Maven Wrapper.
+- Modern web browser with WebGL support.
 
 ### 1. Clone the Repository
 
@@ -211,18 +304,17 @@ git clone YOUR_REPOSITORY_URL
 cd KnowVault
 ```
 
-### 2. Configure MySQL
+### 2. Configure the Database
 
-Start your MySQL server and execute the provided `database.sql` file in MySQL Workbench.
+Start your MySQL server.
 
-The script creates:
+Execute the provided `database.sql` file using MySQL Workbench or the MySQL command-line client.
 
-- KnowVault database.
-- Required tables and indexes.
-- Foreign key relationships.
-- Demo records.
+The script initializes the KnowVault database and its required tables, indexes, relationships, and demo records.
 
-### 3. Create Database User
+### 3. Create a Database User
+
+Execute the following SQL commands:
 
 ```sql
 CREATE USER IF NOT EXISTS 'knowvault'@'localhost'
@@ -233,15 +325,15 @@ ON knowvault.*
 TO 'knowvault'@'localhost';
 ```
 
-### 4. Configure Application
+### 4. Configure Database Credentials
 
-Create your configuration file:
+Create your local configuration file:
 
 ```bash
 cp config.example.properties config.properties
 ```
 
-Update the database credentials:
+Update the database connection settings:
 
 ```properties
 db.url=jdbc:mysql://localhost:3306/knowvault
@@ -249,7 +341,7 @@ db.user=knowvault
 db.password=your-password
 ```
 
-Alternatively, use environment variables:
+Alternatively, configure the following environment variables if supported by your application:
 
 ```text
 KNOWVAULT_DB_URL
@@ -258,23 +350,32 @@ KNOWVAULT_DB_PASSWORD
 KNOWVAULT_PORT
 ```
 
-**Security:** Never commit your actual database password or `config.properties` file to GitHub.
+**Security Note:** Never upload actual database credentials or your private `config.properties` file to GitHub.
 
-### 5. Run Tests
+### 5. Run the Tests
+
+Using Maven Wrapper:
 
 ```bash
 ./mvnw test
 ```
 
-### 6. Launch KnowVault
-
-macOS / Linux:
+Or using installed Maven:
 
 ```bash
+mvn test
+```
+
+### 6. Launch KnowVault
+
+**macOS / Linux**
+
+```bash
+chmod +x run.sh
 ./run.sh
 ```
 
-Windows:
+**Windows**
 
 ```bash
 run.bat
@@ -282,83 +383,108 @@ run.bat
 
 ### 7. Open the Application
 
+Once the server starts, open:
+
 ```text
 http://localhost:8080
 ```
 
-You're ready to explore KnowVault!
+Your KnowVault workspace is ready!
 
 ---
 
-## 🔑 Demo Login
+## 🔐 Application Access
 
-| Field | Credentials |
+KnowVault provides a login-based authentication interface.
+
+For local academic demonstration, the project includes the following demo account, provided the database has been initialized with its seed records.
+
+| Field | Demo Credentials |
 |---|---|
 | Email | `demo@knowvault.local` |
 | Password | `KnowVault@123` |
 
-*The demo account is intended for local academic demonstration.*
+**Note:** Change demo credentials before any public deployment. Do not use demonstration credentials for real accounts.
 
 ---
 
-## 🧪 Testing & Build
+## 🧪 Testing and Build
 
-KnowVault includes automated tests using JUnit and H2 in MySQL compatibility mode.
+KnowVault includes automated testing using JUnit and H2 for database testing.
 
-**Run tests:**
+### Run Tests
 
 ```bash
 ./mvnw test
 ```
 
-**Build the application:**
+### Build the Application
 
 ```bash
 ./mvnw package
 ```
 
-**Executable JAR:**
+### Expected Application Artifact
 
 ```text
 dist/KnowVault.jar
 ```
 
+The generated JAR location depends on the configured Maven build process.
+
+### Testing Areas
+
+- Database connectivity.
+- Repository operations.
+- Service-layer functionality.
+- Data validation.
+- Exception handling.
+- API request processing.
+- Database interactions.
+
 ---
 
 ## 📖 Project Documentation
 
-| File | Description |
+Additional documentation is organized into separate files.
+
+| Documentation | Description |
 |---|---|
-| `ARCHITECTURE.md` | System architecture and technical walkthrough. |
-| `SYLLABUS_MAPPING.md` | Mapping between project features and academic concepts. |
-| `TESTING.md` | Testing approach and instructions. |
+| `ARCHITECTURE.md` | Technical architecture and application workflow. |
+| `SYLLABUS_MAPPING.md` | Mapping between academic syllabus concepts and project implementation. |
+| `TESTING.md` | Testing methodology and execution instructions. |
 | `VIVA_QUESTIONS.md` | Important project viva questions and answers. |
 
 ---
 
-## 🎓 Concepts Implemented
+## 🎓 Java Concepts Implemented
 
-KnowVault demonstrates the practical application of core Computer Science and Java concepts:
+KnowVault demonstrates the practical application of important Java and Computer Science concepts.
 
-- Object-Oriented Programming.
-- Java Collections Framework.
-- HashMap and PriorityQueue.
-- Exception Handling.
-- Multithreading and Synchronization.
-- Executor Framework.
-- JDBC and SQL.
-- Database Transactions.
-- Repository and Service Architecture.
-- HTTP Server and JSON APIs.
-- File Handling and CSV/TXT Import & Export.
-- Java Stream API.
-- Data Visualization.
+| Concept | Application |
+|---|---|
+| Object-Oriented Programming | Models, services, and reusable classes. |
+| Java Collections Framework | Managing application data. |
+| HashMap | Key-value data organization. |
+| PriorityQueue | Priority-based task management. |
+| Exception Handling | Handling application and database errors. |
+| Multithreading | Concurrent request processing. |
+| Synchronization | Coordinating shared resources where required. |
+| Executor Framework | Managing background tasks and thread execution. |
+| JDBC | Java-to-MySQL connectivity. |
+| SQL | Database queries and data management. |
+| Transactions | Managing database operations. |
+| HTTP Server | Handling client-server communication. |
+| JSON APIs | Structured data exchange. |
+| Java Stream API | Collection processing and data transformation. |
+| File Handling | CSV/TXT import and export. |
+| Scheduling | Background deadline checking. |
 
 ---
 
-## 🔮 Future Scope
+## 🔮 Future Enhancements
 
-KnowVault is designed with room for further innovation.
+KnowVault has opportunities for further development and innovation.
 
 - AI-powered study assistant.
 - Personalized learning recommendations.
@@ -367,24 +493,40 @@ KnowVault is designed with room for further innovation.
 - Advanced learning analytics.
 - Cloud-based synchronization.
 - Collaborative study environments.
+- Personalized academic dashboards.
 
 ---
 
-## 👨‍💻 About the Project
+## 👨‍💻 Project Information
 
-**KnowVault — Smart Knowledge & Learning Management System**
+**Project Name:** KnowVault
 
-A Java-based academic project combining backend engineering, database management, frontend development, and interactive 3D visualization into one unified platform.
+**Project Title:** 3D Smart Knowledge & Learning Management System
+
+**Project Category:** Full-Stack Java Application
+
+**Backend:** Java 21, JDBC, MySQL
+
+**Frontend:** HTML, CSS, JavaScript
+
+**Visualization:** Three.js and Chart.js
+
+**Build System:** Maven
+
+Developed as an academic software engineering project to demonstrate the practical integration of Java programming, database management, backend development, frontend technologies, and interactive visualization.
 
 ---
 
-<p align="center">
-  <h3 align="center">Organize Better. Learn Smarter. Grow Every Day. 🚀</h3>
-  <p align="center">
-    <strong>KNOWVAULT</strong> — Where Knowledge Meets Innovation.
-  </p>
-</p>
+<div align="center">
 
-<p align="center">
+  <h2>Organize Better. Learn Smarter. Grow Every Day. 🚀</h2>
+
+  **KNOWVAULT**
+
+  *Where Knowledge Meets Innovation.*
+
+  <br/>
+
   <sub>© 2026 KnowVault. All rights reserved.</sub>
-</p>
+
+</div>
