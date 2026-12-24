@@ -77,14 +77,6 @@ From organizing notes and managing resources to planning study sessions, creatin
 - Resource and task statistics.
 - Database-driven analytics.
 - Interactive Chart.js visualizations.
-
-### 06 — Powerful Java Backend
-- Java built-in HTTP server.
-- JSON-based API endpoints.
-- JDBC database connectivity.
-- Layered repository and service architecture.
-- Persistent MySQL storage.
-
 ---
 
 ## 🎨 Interface & Design
