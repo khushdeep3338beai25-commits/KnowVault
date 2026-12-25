@@ -69,7 +69,6 @@ The platform focuses on three essential principles:
 | 🎯 Quiz Center | Create quizzes, attempt questions, and calculate scores automatically. |
 | ☕ Java Concepts Lab | Explore Collections, JDBC, Streams, multithreading, and Java concepts. |
 | 📈 Analytics | Visualize learning activity, resources, tasks, and performance. |
-| 🔐 Authentication | Login-based application access. |
 
 ---
 
