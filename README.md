@@ -53,7 +53,6 @@ The platform focuses on three essential principles:
 - **Learn:** Practice through flashcards, quizzes, and subject-based resources.
 - **Improve:** Track productivity, academic activity, and learning performance.
 
-> One workspace. Every resource. Smarter learning.
 
 ---
 
