@@ -8,8 +8,6 @@
   <img src="https://img.shields.io/badge/JDBC-Database%20Connectivity-blue?style=for-the-badge" />
   <img src="https://img.shields.io/badge/Three.js-3D%20Experience-black?style=for-the-badge&logo=threedotjs" />
   <img src="https://img.shields.io/badge/Maven-Build%20Tool-C71A36?style=for-the-badge&logo=apachemaven" />
-  <img src="https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JS-E34F26?style=for-the-badge" />
-
   <br/><br/>
 
   **A 3D-Powered Smart Knowledge & Learning Management System**
